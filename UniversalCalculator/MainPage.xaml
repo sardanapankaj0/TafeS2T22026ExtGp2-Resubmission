@@ -183,6 +183,7 @@
                 <Button
                     Width="220"
                     Height="45"
+					Click="UnitsConverterButton_Click"
                     Content="Units Converter" />
 
 				<Button
