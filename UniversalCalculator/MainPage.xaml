@@ -179,6 +179,7 @@
                 <Button
                     Width="220"
                     Height="45"
+                    Click="OpenMortgageCalculator_Click"
                     Content="Mortgage Calculator" />
                 <Button
                     Width="220"
@@ -199,6 +200,75 @@
                     Content="Exit" />
 
             </StackPanel>
+        </Grid>
+
+        <!--  Mortgage Calculator Interface  -->
+        <Grid
+            x:Name="MortgageCalculatorGrid"
+            Margin="20"
+            Visibility="Collapsed">
+
+            <ScrollViewer>
+                <StackPanel
+                    Width="320"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="15">
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="26"
+                        FontWeight="Bold"
+                        Text="Mortgage Calculator" />
+
+                    <TextBox
+                        x:Name="LoanAmountTextBox"
+                        Header="Loan Amount ($)"
+                        PlaceholderText="Enter loan amount" />
+
+                    <TextBox
+                        x:Name="InterestRateTextBox"
+                        Header="Annual Interest Rate (%)"
+                        PlaceholderText="Enter interest rate" />
+
+                    <TextBox
+                        x:Name="LoanTermTextBox"
+                        Header="Loan Term (Years)"
+                        PlaceholderText="Enter loan term" />
+
+                    <Button
+                        x:Name="CalculateMortgageButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="CalculateMortgage_Click"
+                        Content="Calculate" />
+
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Text="Monthly Repayment" />
+
+                    <TextBlock
+                        x:Name="MortgageResultTextBlock"
+                        FontSize="24"
+                        Text="$0.00" />
+
+                    <Button
+                        x:Name="ResetMortgageButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="ResetMortgage_Click"
+                        Content="Reset" />
+
+                    <Button
+                        x:Name="BackToMenuButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="BackToMenu_Click"
+                        Content="Back to Main Menu" />
+
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
     </Grid>
 </Page>
