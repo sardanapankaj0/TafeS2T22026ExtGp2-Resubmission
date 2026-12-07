@@ -90,5 +90,9 @@ namespace Calculator
 				Utils.Utils.handleBackspace();
 			}
 		}
+		private void CurrencyCalculatorButton_Click(object sender, RoutedEventArgs e)
+		{
+			this.Frame.Navigate(typeof(CurrencyConverter));
+		}
 	}
 }

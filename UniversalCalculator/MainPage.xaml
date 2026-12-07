@@ -185,12 +185,14 @@
                     Height="45"
                     Content="Units Converter" />
 
-                <Button
-                    Width="220"
-                    Height="45"
-                    Content="Currency Calculator" />
+				<Button
+					Width="220"
+					Height="45"
+					Click="CurrencyCalculatorButton_Click"
+					Content="Currency Calculator" />
 
-                <Button
+
+				<Button
                     Width="220"
                     Height="45"
                     Content="Exit" />
