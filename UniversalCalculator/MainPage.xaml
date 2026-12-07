@@ -1,64 +1,275 @@
-﻿<Page x:Class="Calculator.MainPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:control="using:Calculator.Controls" Loaded="pageLoaded" Background="{ThemeResource SystemControlAcrylicWindowBrush}">
-	<!-- resources -->
-	<Page.Resources>
-		<ResourceDictionary>
-			<ResourceDictionary.MergedDictionaries>
-				<ResourceDictionary Source="Resources/Resources.xaml" />
-			</ResourceDictionary.MergedDictionaries>
-		</ResourceDictionary>
-	</Page.Resources>
+﻿<Page
+    x:Class="Calculator.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:control="using:Calculator.Controls"
+    Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+    Loaded="pageLoaded">
+    <!--  resources  -->
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Resources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
 
-	<!-- TODO -->
-	<Grid Style="{StaticResource GridStyle}" Margin="4,32,4,4">
-		<!-- definitions -->
-		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="*" />
-			<ColumnDefinition Width="*" />
-			<ColumnDefinition Width="*" />
-			<ColumnDefinition Width="*" />
-		</Grid.ColumnDefinitions>
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="*" />
-			<RowDefinition Height="*" />
-			<RowDefinition Height="*" />
-			<RowDefinition Height="*" />
-		</Grid.RowDefinitions>
+    <!--  TODO  -->
+    <Grid>
+        <Grid
+            x:Name="MathCalculatorGrid"
+            Margin="4,32,4,4"
+            Style="{StaticResource GridStyle}"
+            Visibility="Collapsed">
+            <!--  definitions  -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-		<!-- TODO -->
-		<TextBlock x:FieldModifier="public" x:Name="secondaryDisplay" Style="{StaticResource SmallTextBlockStyle}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" />
+            <!--  TODO  -->
+            <TextBlock
+                x:Name="secondaryDisplay"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                x:FieldModifier="public"
+                Style="{StaticResource SmallTextBlockStyle}" />
 
-		<TextBlock x:FieldModifier="public" x:Name="primaryDisplay" Style="{StaticResource BigTextBlockStyle}" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4">
-				<FlyoutBase.AttachedFlyout>
-					<Flyout FlyoutPresenterStyle="{StaticResource FlyoutStyle}">
-						<TextBlock x:FieldModifier="public" x:Name="errorDisplay" Style="{StaticResource FlyoutTextBlockStyle}" />
-					</Flyout>
-				</FlyoutBase.AttachedFlyout>
-			</TextBlock>
+            <TextBlock
+                x:Name="primaryDisplay"
+                Grid.Row="1"
+                Grid.Column="0"
+                Grid.ColumnSpan="4"
+                x:FieldModifier="public"
+                Style="{StaticResource BigTextBlockStyle}">
+                <FlyoutBase.AttachedFlyout>
+                    <Flyout FlyoutPresenterStyle="{StaticResource FlyoutStyle}">
+                        <TextBlock
+                            x:Name="errorDisplay"
+                            x:FieldModifier="public"
+                            Style="{StaticResource FlyoutTextBlockStyle}" />
+                    </Flyout>
+                </FlyoutBase.AttachedFlyout>
+            </TextBlock>
 
-		<control:OperatorButtonControl Grid.Row="2" Grid.Column="3" Value="/" />
-		<control:OperatorButtonControl Grid.Row="3" Grid.Column="3" Value="*" />
-		<control:OperatorButtonControl Grid.Row="4" Grid.Column="3" Value="-" />
-		<control:OperatorButtonControl Grid.Row="5" Grid.Column="3" Value="+" />
+            <control:OperatorButtonControl
+                Grid.Row="2"
+                Grid.Column="3"
+                Value="/" />
+            <control:OperatorButtonControl
+                Grid.Row="3"
+                Grid.Column="3"
+                Value="*" />
+            <control:OperatorButtonControl
+                Grid.Row="4"
+                Grid.Column="3"
+                Value="-" />
+            <control:OperatorButtonControl
+                Grid.Row="5"
+                Grid.Column="3"
+                Value="+" />
 
-		<control:NumberButtonControl Grid.Row="2" Grid.Column="0" Value="7" x:Name="button7" />
-		<control:NumberButtonControl Grid.Row="2" Grid.Column="1" Value="8" x:Name="button8" />
-		<control:NumberButtonControl Grid.Row="2" Grid.Column="2" Value="9" x:Name="button9" />
-		<control:NumberButtonControl Grid.Row="3" Grid.Column="0" Value="4" x:Name="button4" />
-		<control:NumberButtonControl Grid.Row="3" Grid.Column="1" Value="5" x:Name="button5" x:FieldModifier="public" />
-		<control:NumberButtonControl Grid.Row="3" Grid.Column="2" Value="6" x:Name="button6" />
-		<control:NumberButtonControl Grid.Row="4" Grid.Column="0" Value="1" x:Name="button1" />
-		<control:NumberButtonControl Grid.Row="4" Grid.Column="1" Value="2" x:Name="button2" />
-		<control:NumberButtonControl Grid.Row="4" Grid.Column="2" Value="3" x:Name="button3" />
+            <control:NumberButtonControl
+                x:Name="button7"
+                Grid.Row="2"
+                Grid.Column="0"
+                Value="7" />
+            <control:NumberButtonControl
+                x:Name="button8"
+                Grid.Row="2"
+                Grid.Column="1"
+                Value="8" />
+            <control:NumberButtonControl
+                x:Name="button9"
+                Grid.Row="2"
+                Grid.Column="2"
+                Value="9" />
+            <control:NumberButtonControl
+                x:Name="button4"
+                Grid.Row="3"
+                Grid.Column="0"
+                Value="4" />
+            <control:NumberButtonControl
+                x:Name="button5"
+                Grid.Row="3"
+                Grid.Column="1"
+                x:FieldModifier="public"
+                Value="5" />
+            <control:NumberButtonControl
+                x:Name="button6"
+                Grid.Row="3"
+                Grid.Column="2"
+                Value="6" />
+            <control:NumberButtonControl
+                x:Name="button1"
+                Grid.Row="4"
+                Grid.Column="0"
+                Value="1" />
+            <control:NumberButtonControl
+                x:Name="button2"
+                Grid.Row="4"
+                Grid.Column="1"
+                Value="2" />
+            <control:NumberButtonControl
+                x:Name="button3"
+                Grid.Row="4"
+                Grid.Column="2"
+                Value="3" />
 
-		<control:NumberButtonControl Grid.Row="5" Grid.Column="1" Value="0" />
+            <control:NumberButtonControl
+                Grid.Row="5"
+                Grid.Column="1"
+                Value="0" />
 
-		<Button Style="{StaticResource ButtonBlueStyle}" Grid.Row="5" Grid.Column="2" Click="handleEqualButtonClick">
-			=
-		</Button>
-		<Button Style="{StaticResource ButtonBlueStyle}" Grid.Row="5" Grid.Column="0" Click="handleClearButtonClick">
-			C
-		</Button>
-	</Grid>
+            <Button
+                Grid.Row="5"
+                Grid.Column="2"
+                Click="handleEqualButtonClick"
+                Style="{StaticResource ButtonBlueStyle}">
+                =
+            </Button>
+            <Button
+                Grid.Row="5"
+                Grid.Column="0"
+                Click="handleClearButtonClick"
+                Style="{StaticResource ButtonBlueStyle}">
+                C
+            </Button>
+        </Grid>
+        <!--  Universal Calculator Main Menu  -->
+        <Grid x:Name="MainMenuGrid" Margin="20,40,20,20">
+
+            <!--  Abacus Logo Image  -->
+            <Image
+                Width="100"
+                Height="100"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Source="ms-appx:///Assets/abacus.jpg"
+                Stretch="Uniform" />
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="15">
+
+                <TextBlock
+                    Margin="0,0,0,20"
+                    HorizontalAlignment="Center"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    Text="Universal Calculator" />
+
+                <Button
+                    Width="220"
+                    Height="45"
+                    Content="Math Calculator" />
+
+                <Button
+                    Width="220"
+                    Height="45"
+                    Click="OpenMortgageCalculator_Click"
+                    Content="Mortgage Calculator" />
+                <Button
+                    Width="220"
+                    Height="45"
+					Click="UnitsConverterButton_Click"
+                    Content="Units Converter" />
+
+				<Button
+					Width="220"
+					Height="45"
+					Click="CurrencyCalculatorButton_Click"
+					Content="Currency Calculator" />
+
+
+				<Button
+                    Width="220"
+                    Height="45"
+					Click="ExitButton_Click"
+                    Content="Exit" />
+
+            </StackPanel>
+        </Grid>
+
+        <!--  Mortgage Calculator Interface  -->
+        <Grid
+            x:Name="MortgageCalculatorGrid"
+            Margin="20"
+            Visibility="Collapsed">
+
+            <ScrollViewer>
+                <StackPanel
+                    Width="320"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="15">
+
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="26"
+                        FontWeight="Bold"
+                        Text="Mortgage Calculator" />
+
+                    <TextBox
+                        x:Name="LoanAmountTextBox"
+                        Header="Loan Amount ($)"
+                        PlaceholderText="Enter loan amount" />
+
+                    <TextBox
+                        x:Name="InterestRateTextBox"
+                        Header="Annual Interest Rate (%)"
+                        PlaceholderText="Enter interest rate" />
+
+                    <TextBox
+                        x:Name="LoanTermTextBox"
+                        Header="Loan Term (Years)"
+                        PlaceholderText="Enter loan term" />
+
+                    <Button
+                        x:Name="CalculateMortgageButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="CalculateMortgage_Click"
+                        Content="Calculate" />
+
+                    <TextBlock
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Text="Monthly Repayment" />
+
+                    <TextBlock
+                        x:Name="MortgageResultTextBlock"
+                        FontSize="24"
+                        Text="$0.00" />
+
+                    <Button
+                        x:Name="ResetMortgageButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="ResetMortgage_Click"
+                        Content="Reset" />
+
+                    <Button
+                        x:Name="BackToMenuButton"
+                        Height="45"
+                        HorizontalAlignment="Stretch"
+                        Click="BackToMenu_Click"
+                        Content="Back to Main Menu" />
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
 </Page>

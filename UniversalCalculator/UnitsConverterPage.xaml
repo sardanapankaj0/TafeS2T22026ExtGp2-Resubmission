@@ -1,0 +1,57 @@
+<Page
+    x:Class="Calculator.UnitsConverterPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{ThemeResource SystemControlAcrylicWindowBrush}">
+
+	<!-- Units Converter page: the user picks a category, the units and a value -->
+	<Grid Margin="20,40,20,20" RowSpacing="12" ColumnSpacing="12">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<!-- Title -->
+		<TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Units Converter"
+                   FontFamily="Arial" FontSize="32" FontWeight="Bold" />
+
+		<!-- Category -->
+		<TextBlock Grid.Row="1" Grid.Column="0" Text="Category:" VerticalAlignment="Center" FontSize="18" />
+		<ComboBox x:Name="categoryComboBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"
+                  SelectionChanged="categoryComboBox_SelectionChanged" />
+
+		<!-- Value to convert -->
+		<TextBlock Grid.Row="2" Grid.Column="0" Text="Value:" VerticalAlignment="Center" FontSize="18" />
+		<TextBox x:Name="valueTextBox" Grid.Row="2" Grid.Column="1" PlaceholderText="Enter a number" />
+
+		<!-- From unit -->
+		<TextBlock Grid.Row="3" Grid.Column="0" Text="From:" VerticalAlignment="Center" FontSize="18" />
+		<ComboBox x:Name="fromComboBox" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+		<!-- To unit -->
+		<TextBlock Grid.Row="4" Grid.Column="0" Text="To:" VerticalAlignment="Center" FontSize="18" />
+		<ComboBox x:Name="toComboBox" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+		<!-- Buttons -->
+		<StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12">
+			<Button x:Name="convertButton" Content="Convert" Width="120" Background="LightYellow"
+                    Click="convertButton_Click" />
+			<Button x:Name="clearButton" Content="Clear" Width="120" Click="clearButton_Click" />
+			<Button x:Name="backButton" Content="Back to Menu" Width="140" Click="backButton_Click" />
+		</StackPanel>
+
+		<!-- Result -->
+		<TextBlock x:Name="resultTextBlock" Grid.Row="6" Grid.ColumnSpan="2"
+                   FontFamily="Arial" FontSize="24" TextWrapping="Wrap" />
+	</Grid>
+</Page>
