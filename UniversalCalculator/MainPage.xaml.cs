@@ -94,5 +94,11 @@ namespace Calculator
 		{
 			this.Frame.Navigate(typeof(CurrencyConverter));
 		}
+
+		// Open Units Converter
+		private void UnitsConverterButton_Click(object sender, RoutedEventArgs e)
+		{
+			this.Frame.Navigate(typeof(UnitsConverterPage));
+		}
 	}
 }
