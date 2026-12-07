@@ -47,7 +47,11 @@ namespace Calculator
 		{
 			Utils.Utils.handleEqualButtonClick();
 		}
-
+		private void ExitButton_Click(object sender, RoutedEventArgs e)
+		{
+			Application.Current.Exit();
+		}
+		
 		private async void keyPress(CoreWindow sender, CharacterReceivedEventArgs args)
 		{
 			// Process keyboard input only for Math Calculator

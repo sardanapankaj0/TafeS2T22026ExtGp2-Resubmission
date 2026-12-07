@@ -197,6 +197,7 @@
 				<Button
                     Width="220"
                     Height="45"
+					Click="ExitButton_Click"
                     Content="Exit" />
 
             </StackPanel>
