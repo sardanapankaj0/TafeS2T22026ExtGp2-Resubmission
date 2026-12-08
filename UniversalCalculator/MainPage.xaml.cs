@@ -1,6 +1,8 @@
-﻿using Windows.ApplicationModel.Core;
+﻿using System;
+using Windows.ApplicationModel.Core;
 using Windows.Foundation;
 using Windows.UI.Core;
+using Windows.UI.Popups;
 using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
@@ -51,7 +53,7 @@ namespace Calculator
 		{
 			Application.Current.Exit();
 		}
-		
+
 		private async void keyPress(CoreWindow sender, CharacterReceivedEventArgs args)
 		{
 			// Process keyboard input only for Math Calculator
@@ -198,6 +200,12 @@ namespace Calculator
 		private void UnitsConverterButton_Click(object sender, RoutedEventArgs e)
 		{
 			this.Frame.Navigate(typeof(UnitsConverterPage));
+		}
+
+		private async void TripCalculatorButton_Click(object sender, RoutedEventArgs e)
+		{
+			var dialog = new MessageDialog("Trip calculator C# code will be developed later.");
+			await dialog.ShowAsync();
 		}
 	}
 }

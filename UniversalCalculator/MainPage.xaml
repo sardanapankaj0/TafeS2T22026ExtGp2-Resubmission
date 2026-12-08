@@ -193,6 +193,12 @@
 					Click="CurrencyCalculatorButton_Click"
 					Content="Currency Calculator" />
 
+				<Button
+					Width="220"
+					Height="45"
+					Click="TripCalculatorButton_Click"
+					Content="Trip Calculator" />
+
 
 				<Button
                     Width="220"
